@@ -207,3 +207,11 @@ body {
   box-shadow: 2px 4px #888888;
   border-radius: 5px;
 }
+
+.toolbar-button {
+  border-width: 1px;
+  border-color: black;
+  border-style: solid;
+  box-shadow: 2px 4px #888888;
+  border-radius: 5px;
+}

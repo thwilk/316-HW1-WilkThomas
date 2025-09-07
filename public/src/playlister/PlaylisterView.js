@@ -273,13 +273,39 @@ export default class PlaylisterView {
      * buttons cannot be used they are disabled.
      */
     updateToolbarButtons(hasCurrentList, isConfirmDialogOpen, hasTransactionToDo, hasTransactionToUndo) {
-        this.enableButton("close-button");
-        this.enableButton("add-song-button");
-        if (!hasTransactionToUndo) {
+        this.enableButton("add-playlist-button");
+
+
+        if (hasCurrentList){
+            this.enableButton("close-button");
+            this.enableButton("add-song-button");
+        }
+        else{
+            this.disableButton("close-button");
+
+            this.disableButton("add-song-button");
+
+        }
+
+        if (!hasTransactionToDo) 
+            this.disableButton("redo-button");
+        else 
+            this.enableButton("redo-button");
+
+        if (!hasTransactionToUndo) 
             this.disableButton("undo-button");
-        }
-        else {
+        else 
             this.enableButton("undo-button");
+
+
+        if(isConfirmDialogOpen){
+            this.disableButton("close-button");
+            this.disableButton("redo-button");
+            this.disableButton("undo-button");
+            this.disableButton("add-song-button");
+            this.disableButton("add-playlist-button");
+
         }
+        
     }
 }

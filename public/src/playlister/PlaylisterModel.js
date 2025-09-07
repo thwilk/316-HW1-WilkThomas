@@ -403,6 +403,8 @@ export default class PlaylisterModel {
             this.view.updateToolbarButtons(this.hasCurrentList(), 
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
         }
+        this.view.refreshSongCards(this.currentList);
+
     }
 
     /**
