@@ -141,6 +141,10 @@ export default class PlaylisterView {
      * @param {Playlist[]} lists All the lists to be shown.
     */
     refreshPlaylistCards(lists) {
+
+        //make sure id is in correct order
+        lists.sort((a, b) => a.id - b.id);
+
         // GET THE UI CONTROL WE WILL APPEND IT TO
         let listsElement = document.getElementById("playlist-cards");
         listsElement.innerHTML = "";

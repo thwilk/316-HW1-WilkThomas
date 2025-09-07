@@ -3,6 +3,7 @@ import Playlist from "./Playlist.js";
 import PlaylistSongPrototype from './PlaylistSongPrototype.js';
 import CreateSong_Transaction from "./transactions/CreateSong_Transaction.js";
 import MoveSong_Transaction from "./transactions/MoveSong_Transaction.js";
+import EditSong_Transaction from "./transactions/EditSong_Transaction.js";
 import RemoveSong_Transaction from "./transactions/RemoveSong_Transaction.js";
 import PlaylistBuilder from './PlaylistBuilder.js';
 
@@ -130,6 +131,26 @@ export default class PlaylisterModel {
         this.tps.processTransaction(transaction);
         this.view.updateToolbarButtons(this.hasCurrentList(), 
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
+    }
+
+
+    addTransactionToEditSong(playlistIndex) {
+        let title = document.getElementById("edit-song-modal-title-textfield").value;
+        let artist = document.getElementById("edit-song-modal-artist-textfield").value;
+        let year = document.getElementById("edit-song-modal-songYear-textfield").value;
+        let youtube = document.getElementById("edit-song-modal-youTubeId-textfield").value;
+
+        let songIndex = this.getEditSongIndex();
+        let newSong = new PlaylistSongPrototype(title, artist, year, youtube);
+        let oldSong = this.playlists[playlistIndex].getSongAt(songIndex);
+
+
+        let transaction = new EditSong_Transaction(this, oldSong, newSong, playlistIndex, songIndex)
+        this.tps.processTransaction(transaction);
+        this.view.updateToolbarButtons(this.hasCurrentList(), 
+                            this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
+
+        this.view.refreshSongCards(this.currentList);
     }
 
     /**
@@ -368,6 +389,10 @@ export default class PlaylisterModel {
         this.saveLists();
     }
 
+    editSong(playlistIndex, songIndex, song) {
+        this.playlists[playlistIndex].setSongAt(songIndex, song);
+    }
+
     /**
      * Performs a redo operation, which depending on the transaction at the top of the
      * stack is, will modify the loaded playlist in some way and force an update to the UI.
@@ -525,6 +550,7 @@ export default class PlaylisterModel {
             this.view.updateToolbarButtons(this.hasCurrentList(), 
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
         }
+        this.view.refreshSongCards(this.currentList);
     }
 
     /**

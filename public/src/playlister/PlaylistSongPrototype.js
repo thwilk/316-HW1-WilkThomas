@@ -33,4 +33,9 @@ export default class PlaylistSongPrototype {
         let song = new PlaylistSongPrototype(this.title, this.artist, this.year, this.youTubeId);
         return song;
     }                    
+
+
+    toString() {
+        return `Title: ${this.title}, Artist: ${this.artist}, Year: ${this.year}, YouTubeId: ${this.youTubeId}`;
+    }
 }

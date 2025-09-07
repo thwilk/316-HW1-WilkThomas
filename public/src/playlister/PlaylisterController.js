@@ -62,8 +62,27 @@ export default class PlaylisterController {
      * are pressed in the three modals.
      */
     registerModalHandlers() {
+
+        document.getElementById("edit-song-confirm-button").onclick = (event) => {
+            // now we have current song
+            this.model.addTransactionToEditSong(this.currentPlaylistIndex);
+
+             // ALLOW OTHER INTERACTIONS
+             this.model.toggleConfirmDialogOpen();
+
+             // CLOSE THE MODAL
+             let editSongModal = document.getElementById("edit-song-modal");
+             editSongModal.classList.remove("is-visible");
+
+        }
+
+
         // RESPOND TO THE USER CLOSING THE EDIT SONG MODAL VIA THE CANCEL BUTTON
         document.getElementById("edit-song-cancel-button").onclick = (event) => {
+            //delete current song
+            this.song = null; 
+
+
             // ALLOW OTHER INTERACTIONS
             this.model.toggleConfirmDialogOpen();
 
@@ -119,6 +138,7 @@ export default class PlaylisterController {
 
                 // GET THE SELECTED LIST
                 this.model.loadList(id);
+                this.currentPlaylistIndex = id;
             }
         }
         // TODO: duplicating 
