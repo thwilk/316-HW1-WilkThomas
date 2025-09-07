@@ -211,7 +211,7 @@ export default class PlaylisterController {
         // AT ONCE EVERY TIME DATA CHANGES, SINCE IT GETS REBUILT EACH TIME
         for (let i = 0; i < this.model.getPlaylistSize(); i++) {
             // GET THE CARD
-            let card = document.getElementById("song-card-" + (i + 1));
+            let card = document.getElementById("song-card-" + i);
 
             // USER WANTS TO EDIT THE SONG
             card.ondblclick = (event) => {
@@ -219,7 +219,7 @@ export default class PlaylisterController {
                 this.ignoreParentClick(event);
 
                 // WE NEED TO RECORD THE INDEX FOR THE MODAL
-                let songIndex = Number.parseInt(event.target.id.split("-")[2]) - 1;
+                let songIndex = Number.parseInt(event.target.id.split("-")[2]);
                 this.model.setEditSongIndex(songIndex);
                 let song = this.model.getSong(songIndex);
 
@@ -248,14 +248,15 @@ export default class PlaylisterController {
                 let songIndex = Number.parseInt(event.target.id.split("-")[2]);      
                 this.model.setEditSongIndex(songIndex);
 
-                let deleteListModal = document.getElementById("delete-song-modal");
+                let deleteSongModal = document.getElementById("delete-song-modal");
+                let deleteSongSpan = document.getElementById("delete-song-span")
+
 
                 // OPEN UP THE DIALOG
-                deleteListModal.classList.add("is-visible");
+                deleteSongSpan.innerHTML = this.model.getSong(songIndex).getTitle();
+                deleteSongModal.classList.add("is-visible");
                 this.model.toggleConfirmDialogOpen();
 
-
-                // PROCESS THE REMOVE SONG EVENT
             }
 
 

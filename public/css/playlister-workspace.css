@@ -186,9 +186,7 @@ body {
   color: var(--swatch-link-active);
 }
 
-.song-card-by {
-  color: black;
-}
+
 
 .song-card-artist {
   color: red;

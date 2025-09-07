@@ -21,6 +21,44 @@ export default class PlaylisterView {
      */
     constructor() {}
 
+
+
+    appendSongToView(song, index){
+        let songId = "song-card-" +index; 
+
+        let songCard = document.getElementById("song-card-prototype").cloneNode(true);
+        songCard.id = songId;
+        songCard.classList.add("song-card", "unselected-song-card");
+    
+        songCard.querySelector(".song-card-index").textContent = (index+1) + ". ";
+        songCard.querySelector(".song-card-index").id = "song-card-index-" + index;
+
+        songCard.querySelector(".song-card-title").textContent = song.title;
+        songCard.querySelector(".song-card-title").id = "song-card-title-" + index;
+    
+        songCard.querySelector(".song-card-year").textContent = "(" + song.year + ") ";
+        songCard.querySelector(".song-card-year").id = "song-card-year-" + index;
+    
+        songCard.querySelector(".song-card-by").textContent = "by";
+        songCard.querySelector(".song-card-by").id = "song-card-by-" + index;
+        
+        let artistSpan = songCard.querySelectorAll("span")[3];
+        artistSpan.textContent = song.artist;
+        artistSpan.id = "song-card-artist-" + index;
+
+        let removeBtn = songCard.querySelector("#remove-song-");
+        removeBtn.id = "remove-song-" + index;
+
+        songCard.hidden = false;
+
+        // AND PUT THE NEW CARD INTO THE LISTS DIV
+        let listsElement = document.getElementById("song-cards");
+        listsElement.appendChild(songCard);
+
+        
+    }
+
+
     /**
      * Adds a playlist card to to the left sidebar in the UI.
      * 
@@ -166,53 +204,11 @@ export default class PlaylisterView {
         // CLEAR OUT THE OLD SONG CARDS
         let itemsDiv = document.getElementById("song-cards");
         itemsDiv.innerHTML = "";
-
         // FOR EACH SONG
         for (let i = 0; i < playlist.songs.length; i++) {
             // MAKE AN ITEM (i.e. CARD)
             let song = playlist.getSongAt(i);
-            let itemDiv = document.createElement("div");
-            itemDiv.classList.add("song-card");
-            itemDiv.classList.add("unselected-song-card");
-            itemDiv.id = "song-card-" + (i + 1);
-
-            // HAVE THE TEXT LINK TO THE YOUTUBE VIDEO
-            let youTubeLink = document.createElement("a");
-            youTubeLink.classList.add("song-card-title");
-            youTubeLink.href = "https://www.youtube.com/watch?v=" + song.youTubeId;
-            youTubeLink.target = 1;
-            youTubeLink.innerHTML = song.title;
-
-            let year = document.createElement("span");
-            year.class = "song-card-year";
-            year.innerHTML = "(" + song.year + ")";
-
-            let bySpan = document.createElement("span");
-            bySpan.class = "song-card-by";
-            bySpan.innerHTML = " by ";
-
-            let artistSpan = document.createElement("span");
-            artistSpan.class = "song-card-artist";
-            artistSpan.innerHTML = song.artist;
-
-            // PUT THE CONTENT INTO THE CARD
-            let songNumber = document.createTextNode("" + (i + 1) + ". ");
-            itemDiv.appendChild(songNumber);
-            itemDiv.appendChild(youTubeLink);
-            itemDiv.appendChild(year);
-            itemDiv.appendChild(bySpan);
-            itemDiv.appendChild(artistSpan);
-
-            // MAKE THE DELETE LIST BUTTON
-            let deleteButton = document.createElement("input");
-            deleteButton.setAttribute("type", "button");
-            deleteButton.setAttribute("id", "remove-song-" + i);
-            deleteButton.setAttribute("class", "song-card-button");
-            deleteButton.setAttribute("value", "\u2715");
-            itemDiv.appendChild(deleteButton);
-
-            // AND PUT THE CARD INTO THE UI
-            itemsDiv.appendChild(itemDiv);
+            this.appendSongToView(song, i);
         }
         // NOW THAT THE CONTROLS EXIST WE CAN REGISTER EVENT
         // HANDLERS FOR THEM

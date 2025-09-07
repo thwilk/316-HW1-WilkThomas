@@ -38,4 +38,8 @@ export default class PlaylistSongPrototype {
     toString() {
         return `Title: ${this.title}, Artist: ${this.artist}, Year: ${this.year}, YouTubeId: ${this.youTubeId}`;
     }
+
+    getTitle() {
+        return this.title;
+    }
 }
