@@ -195,6 +195,10 @@ export default class PlaylisterModel {
         return this.editSongIndex;
     }
 
+    getConfirmDialougeOpen() {
+        return this.confirmDialogOpen;
+    }
+
     /**
      * Accessor method for getting the playlist at index
      * 

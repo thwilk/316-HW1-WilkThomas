@@ -63,6 +63,24 @@ export default class PlaylisterController {
      */
     registerModalHandlers() {
 
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                console.log("enterHit");
+                if (document.getElementById("edit-song-modal").classList.contains("is-visible")) {
+
+                    this.model.addTransactionToEditSong(this.currentPlaylistIndex);
+
+                    // ALLOW OTHER INTERACTIONS
+                    this.model.toggleConfirmDialogOpen();
+       
+                    // CLOSE THE MODAL
+                    let editSongModal = document.getElementById("edit-song-modal");
+                    editSongModal.classList.remove("is-visible");
+                }
+            }
+        });
+
         document.getElementById("edit-song-confirm-button").onclick = (event) => {
             // now we have current song
             this.model.addTransactionToEditSong(this.currentPlaylistIndex);
