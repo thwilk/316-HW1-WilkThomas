@@ -79,6 +79,20 @@ export default class PlaylisterModel {
         return this.addList(newList);
     }
 
+
+    duplicateList(listId){
+        let playlistBuilder = PlaylistBuilder.getSingleton();
+
+        let name = this.playlists[listId].getName()
+        let songs = this.playlists[listId].getSongs()
+
+        let newList = playlistBuilder.buildPlaylist(name + " (Copy)", songs);
+
+
+        return this.addList(newList)
+
+    }
+
     /**
      * Adds an undoable transaction for creating a song to the transaction stack.
      */
@@ -201,12 +215,18 @@ export default class PlaylisterModel {
      * @param {number} id The id of the playlist to retrieve
      * @return {Playlist} The playlist with id
      */
-    getPlaylist(id) {
+    getPlaylistAt(id) {
         for (let i = 0; i < this.playlists.length; i++) {
             if (id == this.playlists[i].id)
                 return this.playlists[i];
         }
         return null;
+    }
+
+
+    getPlaylists() {
+
+        return this.playlists;
     }
 
     /**

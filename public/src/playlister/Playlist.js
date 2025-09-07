@@ -40,6 +40,10 @@ export default class Playlist {
         return this.songs[index];
     }
 
+    getSongs() {
+        return this.songs;
+    }
+
     /**
      * Mutator method for moving the song at one index to another without losing any songs. It
      * effectively works as a removal from one index and then an insert at another.

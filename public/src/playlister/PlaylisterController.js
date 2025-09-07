@@ -54,7 +54,6 @@ export default class PlaylisterController {
         // this will be new playlist button 
         document.getElementById("add-playlist-button").onmousedown = (event) => {
             this.model.addNewEmptyList("Untitled");
-            console.log("button hit")
         }
     }
 
@@ -122,6 +121,13 @@ export default class PlaylisterController {
                 this.model.loadList(id);
             }
         }
+        // TODO: duplicating 
+        document.getElementById("duplicate-list-button-" + id).onmousedown = (event) => {
+            this.ignoreParentClick(event);
+            this.model.duplicateList(id);
+            this.view.refreshPlaylistCards(this.model.getPlaylists())
+        }
+
         // HANDLES DELETING A PLAYLIST
         document.getElementById("delete-list-button-" + id).onmousedown = (event) => {
             // DON'T PROPOGATE THIS INTERACTION TO LOWER-LEVEL CONTROLS
@@ -154,7 +160,7 @@ export default class PlaylisterController {
             this.model.setListNameBeingChanged(true, id);
             let textInput = document.getElementById("playlist-card-text-input-" + id);
             textInput.focus();
-            textInput.value = this.model.getPlaylist(id).name;
+            textInput.value = this.model.getPlaylistAt(id).name;
         }
 
         // SPECIFY HANDLERS FOR THE TEXT FIELD
