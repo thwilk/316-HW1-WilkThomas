@@ -71,6 +71,14 @@ export default class PlaylisterModel {
         return this.addList(newList);
     }
 
+
+    addNewEmptyList(initName) { 
+        // GET THE BUILDER SINGLETON
+        let playlistBuilder = PlaylistBuilder.getSingleton();
+        let newList = playlistBuilder.buildNewPlaylist(initName);
+        return this.addList(newList);
+    }
+
     /**
      * Adds an undoable transaction for creating a song to the transaction stack.
      */
@@ -512,4 +520,5 @@ export default class PlaylisterModel {
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
         }
     }
+
 }

@@ -50,6 +50,12 @@ export default class PlaylisterController {
            // this.model.unselectAll();
             this.model.unselectCurrentList();
         }
+
+        // this will be new playlist button 
+        document.getElementById("add-playlist-button").onmousedown = (event) => {
+            this.model.addNewEmptyList("Untitled");
+            console.log("button hit")
+        }
     }
 
     /**

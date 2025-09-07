@@ -11,7 +11,7 @@
     will be added in future versions.
     
     @author McKilla Gorilla
-    @author ?
+    @author Thomas Wilk
 -->
 
 <head>
@@ -41,6 +41,7 @@
             Playlister
         </div>
         <div id="sidebar-heading">
+            <input type="button" id='add-playlist-button' class="playlist-card-button" value="➕">
             Your Playlists
         </div>
         <div id="playlist-cards">
@@ -62,6 +63,9 @@
                 class="playlist-card-text"></span>
             <input hidden id="playlist-card-text-input-"
                 type="text" class="playlist-card-text-input" />
+            <input id="duplicate-list-button-"
+                type="button" class="playlist-card-button"
+                value="⎘"/>
             <input id="delete-list-button-"
                 type="button" class="playlist-card-button"
                 value="🗑" />
