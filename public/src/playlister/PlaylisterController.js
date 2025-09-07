@@ -245,10 +245,46 @@ export default class PlaylisterController {
                 this.ignoreParentClick(event);
 
                 // RECORD WHICH SONG SO THE MODAL KNOWS AND UPDATE THE MODAL TEXT
-                let songIndex = Number.parseInt(event.target.id.split("-")[2]);               
+                let songIndex = Number.parseInt(event.target.id.split("-")[2]);      
+                this.model.setEditSongIndex(songIndex);
+
+                let deleteListModal = document.getElementById("delete-song-modal");
+
+                // OPEN UP THE DIALOG
+                deleteListModal.classList.add("is-visible");
+                this.model.toggleConfirmDialogOpen();
+
 
                 // PROCESS THE REMOVE SONG EVENT
+            }
+
+
+
+            document.getElementById("delete-song-confirm-button").onclick = (event) => {
+                // NOTE THAT WE SET THE ID OF THE LIST TO REMOVE
+                // IN THE MODEL OBJECT AT THE TIME THE ORIGINAL
+                // BUTTON PRESS EVENT HAPPENED
+                let songIndex = this.model.getEditSongIndex();
+    
+                // DELETE THE SONG, THIS IS UNDOABLE
                 this.model.addTransactionToRemoveSong(songIndex);
+    
+                // ALLOW OTHER INTERACTIONS
+                this.model.toggleConfirmDialogOpen();
+    
+                // CLOSE THE MODAL
+                let deleteListModal = document.getElementById("delete-song-modal");
+                deleteListModal.classList.remove("is-visible");
+            }
+    
+            // RESPOND TO THE USER CLOSING THE DELETE PLAYLIST MODAL
+            document.getElementById("delete-song-cancel-button").onclick = (event) => {
+                // ALLOW OTHER INTERACTIONS
+                this.model.toggleConfirmDialogOpen();
+    
+                // CLOSE THE MODAL
+                let deleteSongModal = document.getElementById("delete-song-modal");
+                deleteSongModal.classList.remove("is-visible");
             }
 
             // NOW SETUP ALL CARD DRAGGING HANDLERS AS THE USER MAY WISH TO CHANGE
