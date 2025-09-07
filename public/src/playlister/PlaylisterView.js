@@ -179,6 +179,10 @@ export default class PlaylisterView {
             youTubeLink.target = 1;
             youTubeLink.innerHTML = song.title;
 
+            let year = document.createElement("span");
+            year.class = "song-card-year";
+            year.innerHTML = "(" + song.year + ")";
+
             let bySpan = document.createElement("span");
             bySpan.class = "song-card-by";
             bySpan.innerHTML = " by ";
@@ -191,6 +195,7 @@ export default class PlaylisterView {
             let songNumber = document.createTextNode("" + (i + 1) + ". ");
             itemDiv.appendChild(songNumber);
             itemDiv.appendChild(youTubeLink);
+            itemDiv.appendChild(year);
             itemDiv.appendChild(bySpan);
             itemDiv.appendChild(artistSpan);
 
