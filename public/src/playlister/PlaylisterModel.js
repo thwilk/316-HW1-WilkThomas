@@ -89,7 +89,7 @@ export default class PlaylisterModel {
 
         let newList = playlistBuilder.buildPlaylist(name + " (Copy)", songs);
 
-
+        
         return this.addList(newList)
 
     }
@@ -520,18 +520,15 @@ export default class PlaylisterModel {
      */
     sortLists() {
         this.playlists.sort((listA, listB) => {
-            if (listA.getName().toUpperCase() < listB.getName().toUpperCase()) {
-                return -1;
-            }
-            else if (listA.getName().toUpperCase() === listB.getName().toUpperCase()) {
-                return 0;
-            }
-            else {
-                return 1;
-            }
+            return listA.getName().toUpperCase().localeCompare(listB.getName().toUpperCase());
+        });
+        // reassign ids
+        this.playlists.forEach((list, index) => {
+            list.id = index;
         });
         this.view.refreshPlaylistCards(this.playlists);
     }
+
 
     /**
      * Toggles the flag representing whether the confirm dialog is open or not

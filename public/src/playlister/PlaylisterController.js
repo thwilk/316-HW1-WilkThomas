@@ -162,8 +162,8 @@ export default class PlaylisterController {
         // TODO: duplicating 
         document.getElementById("duplicate-list-button-" + id).onmousedown = (event) => {
             this.ignoreParentClick(event);
-            this.model.duplicateList(id);
-            this.view.refreshPlaylistCards(this.model.getPlaylists())
+            let newList = this.model.duplicateList(id);
+            this.model.loadList(newList.id); 
         }
 
         // HANDLES DELETING A PLAYLIST
